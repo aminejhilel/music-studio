@@ -135,7 +135,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold tracking-wider text-cyan-400">AETHER STUDIO</span>
+              <span className="text-xs font-bold tracking-wider text-cyan-400">JHILEL STUDIO</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">
                 PRO
               </span>
