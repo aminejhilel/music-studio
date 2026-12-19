@@ -109,3 +109,6 @@ npm run preview
 │   ├── types/studio.ts            # TypeScript domain models
 │   └── utils/                     # Music theory scales, presets, AI Producer diagnostics
 ```
+
+<img width="1917" height="763" alt="image" src="https://github.com/user-attachments/assets/bbd8ebd8-a373-469b-b26a-04e660f2f6b1" />
+
