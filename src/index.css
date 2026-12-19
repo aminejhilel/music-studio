@@ -1,0 +1,104 @@
+/* AETHER STUDIO PRO — Premium Dark DAW Theme */
+@import "tailwindcss";
+
+:root {
+  --bg-app: #090b10;
+  --bg-panel: #11141c;
+  --bg-surface: #171b26;
+  --bg-elevated: #1e2433;
+  --border-subtle: #252b3b;
+  --border-strong: #343d54;
+  --accent-cyan: #06b6d4;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-violet: #8b5cf6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom sleek scrollbars for DAW panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0e14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272e40;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4661;
+}
+
+/* Range slider styling for faders & knobs */
+input[type='range'].daw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1f2536;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range'].daw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 2px solid #0b0d12;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+input[type='range'].daw-slider-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 6px;
+  background: #161b28;
+  border-radius: 3px;
+}
+
+input[type='range'].daw-slider-vertical::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  border: 1px solid #0f172a;
+  cursor: ns-resize;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
