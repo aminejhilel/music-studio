@@ -1,6 +1,8 @@
 import {
   AutoTuneConfig,
   DrumVoiceId,
+  MoroccanPercVoice,
+  MoroccanStudioConfig,
   PitchTelemetry,
   StudioProject,
   Track,
@@ -8,7 +10,9 @@ import {
 import { buildEffectNode, BuiltEffectNode, createImpulseResponse } from './effectsFactory';
 import { triggerDrumVoice, triggerMetronomeClick } from './drumSynth';
 import { triggerSynthNote } from './polySynth';
+import { triggerMoroccanMelodicInstrument, triggerMoroccanPercussion } from './moroccanInstruments';
 import { hzToNoteInfo, NOTE_NAMES } from '../utils/musicTheory';
+import { maqamDegreeToHz } from '../utils/moroccanMusic';
 
 export interface MicSettings {
   deviceId: string;
@@ -602,6 +606,44 @@ export class StudioAudioEngine {
             }
           }
         }
+
+        // Moroccan Studio Percussion & Melodic Maqam Arrangement
+        if (latest.moroccan?.enabled) {
+          const m = latest.moroccan;
+          const mStep = stepIdx % 16;
+          const percVoices = Object.keys(m.percSteps) as MoroccanPercVoice[];
+          for (const pv of percVoices) {
+            if (m.percSteps[pv][mStep]) {
+              triggerMoroccanPercussion(
+                this.ctx,
+                this.masterSum,
+                pv,
+                eventTime,
+                0.85 * m.rhythmIntensity
+              );
+            }
+          }
+          for (const mn of m.melodyPattern) {
+            if (mn.step === mStep) {
+              const hz = maqamDegreeToHz(
+                mn.scaleDegree,
+                latest.key,
+                m.maqam,
+                m.microtonalEnabled,
+                3
+              );
+              triggerMoroccanMelodicInstrument(
+                this.ctx,
+                this.masterSum,
+                m.melodicInstrument,
+                hz,
+                eventTime,
+                mn.duration * sDur,
+                0.8
+              );
+            }
+          }
+        }
       }
     }, 25);
   }
@@ -706,6 +748,22 @@ export class StudioAudioEngine {
     const ctx = await this.init();
     if (!this.masterSum || !config) return;
     triggerSynthNote(ctx, this.masterSum, midiPitch, ctx.currentTime, durationSec, 105, config);
+  }
+
+  async previewMoroccanNote(
+    instrument: MoroccanStudioConfig['melodicInstrument'],
+    freqHz: number,
+    durationSec = 0.45
+  ): Promise<void> {
+    const ctx = await this.init();
+    if (!this.masterSum) return;
+    triggerMoroccanMelodicInstrument(ctx, this.masterSum, instrument, freqHz, ctx.currentTime, durationSec, 0.88);
+  }
+
+  async previewMoroccanPerc(voice: MoroccanPercVoice): Promise<void> {
+    const ctx = await this.init();
+    if (!this.masterSum) return;
+    triggerMoroccanPercussion(ctx, this.masterSum, voice, ctx.currentTime, 0.9);
   }
 
   async previewBuffer(buffer: AudioBuffer): Promise<AudioBufferSourceNode> {

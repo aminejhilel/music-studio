@@ -115,6 +115,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
   const navItems: { id: StudioView; label: string; icon: React.ReactNode }[] = [
     { id: 'timeline', label: 'Arrange', icon: <Layers className="w-3.5 h-3.5" /> },
     { id: 'recitation', label: 'Echo Mic / Quran', icon: <Mic className="w-3.5 h-3.5 text-emerald-400" /> },
+    { id: 'moroccan', label: 'Moroccan 🇲🇦', icon: <Sparkles className="w-3.5 h-3.5 text-rose-400" /> },
     { id: 'autotune', label: 'Auto-Tune & Mic', icon: <Wand2 className="w-3.5 h-3.5" /> },
     { id: 'beatmaker', label: 'Beat Maker', icon: <Activity className="w-3.5 h-3.5" /> },
     { id: 'instruments', label: 'Synth & MIDI', icon: <Plus className="w-3.5 h-3.5" /> },
@@ -127,7 +128,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
   return (
     <header className="bg-[#0e1118] border-b border-[#23293a] select-none shrink-0">
       {/* Top Row: Brand, Transport, Tempo/Key, Spectrum, Actions */}
-      <div className="h-14 px-3 flex items-center justify-between gap-3">
+      <div className="min-h-14 px-2.5 sm:px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         {/* Brand & Project */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-violet-500 to-rose-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
@@ -151,7 +152,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
         </div>
 
         {/* Transport Controls */}
-        <div className="flex items-center gap-1.5 bg-[#151a26] border border-[#262d40] rounded-lg px-2 py-1">
+        <div className="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-center sm:justify-start gap-1.5 bg-[#151a26] border border-[#262d40] rounded-lg px-2 py-1">
           <button
             onClick={onStop}
             className="p-1.5 rounded hover:bg-[#22293a] text-slate-300 hover:text-white transition"
@@ -267,7 +268,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
         </div>
 
         {/* Live Spectrum & Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
           <canvas
             ref={spectrumRef}
             width={128}
@@ -278,26 +279,26 @@ export const TransportBar: React.FC<TransportBarProps> = ({
 
           <button
             onClick={onToggleMic}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
+            className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
               micActive
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                 : 'bg-[#171c28] text-slate-300 border border-[#283045] hover:border-cyan-500/50'
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
-            {micActive ? 'Mic Live' : 'Enable Mic'}
+            <span className="hidden sm:inline">{micActive ? 'Mic Live' : 'Enable Mic'}</span>
           </button>
 
           <button
             onClick={onToggleAssistant}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
+            className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
               assistantOpen
                 ? 'bg-violet-500/25 text-violet-200 border border-violet-500/50'
                 : 'bg-[#171c28] text-violet-300 border border-[#283045] hover:border-violet-500/50'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            AI Producer
+            <span className="hidden sm:inline">AI Producer</span>
           </button>
 
           <button
@@ -310,16 +311,16 @@ export const TransportBar: React.FC<TransportBarProps> = ({
 
           <button
             onClick={onOpenExportModal}
-            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition"
           >
             <Download className="w-3.5 h-3.5" />
-            Export
+            <span className="hidden xs:inline sm:inline">Export</span>
           </button>
         </div>
       </div>
 
       {/* Bottom Row: Studio Workspace Navigation Tabs */}
-      <nav className="px-3 py-1.5 bg-[#0b0d12] border-t border-[#1c2130] flex items-center gap-1 overflow-x-auto">
+      <nav className="px-2 sm:px-3 py-1.5 bg-[#0b0d12] border-t border-[#1c2130] flex items-center gap-1 overflow-x-auto no-scrollbar">
         {navItems.map((item) => {
           const active = activeView === item.id;
           return (

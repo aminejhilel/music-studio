@@ -87,7 +87,50 @@ export function generateAssistantReply(
   const actions: AssistantAction[] = [];
   let text = '';
 
-  if (q.includes('trap') || q.includes('travis') || q.includes('melodic')) {
+  if (q.includes('gnawa') || q.includes('chaabi') || q.includes('rai') || q.includes('aita') || q.includes('moroc') || q.includes('maroc') || q.includes('amazigh') || q.includes('andalus')) {
+    const isGnawa = q.includes('gnawa');
+    const isChaabi = q.includes('chaabi');
+    const isRai = q.includes('rai');
+    const isAndalus = q.includes('andalus');
+    const isAmazigh = q.includes('amazigh') || q.includes('ahidous') || q.includes('ahwach') || q.includes('rif');
+
+    if (isGnawa) {
+      text =
+        `🇲🇦 **Gnawa / Gnawa Fusion Arrangement**:\n` +
+        `• **Instruments**: Guembri (الكمبري) bassline + Qraqeb (القراقب) triplet pulse + Bendir\n` +
+        `• **Mode**: Maqam Bayati / Kurd (106–122 BPM)\n` +
+        `• **Fusion**: Layer with Trap 808s in the **Moroccan Studio** tab.`;
+      actions.push({ label: 'Set Gnawa Fusion BPM (122) & Trap Beat', setBpm: 122, setBeatGenre: 'Trap' });
+    } else if (isChaabi) {
+      text =
+        `🇲🇦 **Chaabi Marocain Arrangement**:\n` +
+        `• **Instruments**: Loutar (اللوطار), Bendir (البندير), Darbuka & Ta'arija\n` +
+        `• **Mode**: Maqam Rast (quarter-tone 3rd & 7th) at **124–128 BPM** (6/8 & 2/4 feel).`;
+      actions.push({ label: 'Set Chaabi Tempo (126 BPM)', setBpm: 126, applyPresetId: 'studio-clean' });
+    } else if (isRai) {
+      text =
+        `🇲🇦 **Moroccan Rai Arrangement**:\n` +
+        `• **Instruments**: Gasba / Flute + Darbuka + expressive Auto-Tune vocal\n` +
+        `• **Mode**: Maqam Nahawand / Kurd at **98–104 BPM**.`;
+      actions.push({ label: 'Apply Rai Vocal & 100 BPM Groove', setBpm: 100, applyPresetId: 'melodic-trap', setBeatGenre: 'R&B' });
+    } else if (isAndalus) {
+      text =
+        `🇲🇦 **Andalusian Moroccan (الطرب الأندلسي)**:\n` +
+        `• **Instruments**: Oud (العود) + Bowed Violin + Darbuka & Tar\n` +
+        `• **Mode**: Authentic quarter-tone Maqam Rast / Sika at **88–94 BPM**.`;
+      actions.push({ label: 'Set Andalusian Tempo (90 BPM)', setBpm: 90, applyPresetId: 'natural-vocal' });
+    } else if (isAmazigh) {
+      text =
+        `🇲🇦 **Amazigh / Ahidous / Ahwach**:\n` +
+        `• **Instruments**: Loutar + Bendir + Group Handclaps\n` +
+        `• **Mode**: Maqam Bayati at **116 BPM** with traditional swing.`;
+      actions.push({ label: 'Set Amazigh Tempo (116 BPM)', setBpm: 116, applyPresetId: 'natural-vocal' });
+    } else {
+      text =
+        `🇲🇦 **Moroccan Studio Ready**: Open the **Moroccan 🇲🇦** tab to access all 16 Moroccan genres, 7 Maqamat with quarter-tone tuning, 11 traditional instruments, 8 Fusion recipes, and the Darija Lyrics Assistant.`;
+      actions.push({ label: 'Load Moroccan Trap Vocal (134 BPM)', setBpm: 134, setScale: 'phrygian', applyPresetId: 'melodic-trap', setBeatGenre: 'Trap' });
+    }
+  } else if (q.includes('trap') || q.includes('travis') || q.includes('melodic')) {
     const preset = q.includes('travis')
       ? VOCAL_PRESETS.find((p) => p.id === 'travis-inspired')!
       : VOCAL_PRESETS.find((p) => p.id === 'melodic-trap')!;

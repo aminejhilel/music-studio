@@ -193,12 +193,14 @@ export interface StudioProject {
   midiNotes: MidiNote[];
   synthConfig: SynthConfig;
   mastering: MasteringConfig;
+  moroccan?: MoroccanStudioConfig;
   updatedAt: number;
 }
 
 export type StudioView =
   | 'timeline'
   | 'recitation'
+  | 'moroccan'
   | 'autotune'
   | 'beatmaker'
   | 'instruments'
@@ -206,3 +208,52 @@ export type StudioView =
   | 'effects'
   | 'library'
   | 'mastering';
+
+export type MaqamId =
+  | 'rast'
+  | 'bayati'
+  | 'hijaz'
+  | 'sika'
+  | 'nahawand'
+  | 'ajam'
+  | 'kurd';
+
+export type MoroccanInstrumentId =
+  | 'oud'
+  | 'guembri'
+  | 'loutar'
+  | 'ney'
+  | 'violin'
+  | 'flute'
+  | 'trumpet'
+  | 'bendir'
+  | 'darbuka'
+  | 'taarija'
+  | 'qraqeb'
+  | 'percussion';
+
+export type MoroccanPercVoice =
+  | 'bendir'
+  | 'darbukaLow'
+  | 'darbukaHigh'
+  | 'taarija'
+  | 'qraqeb'
+  | 'handclap'
+  | 'batterieKick'
+  | 'batterieSnare'
+  | 'batterieHihat'
+  | 'batterieOpenHat'
+  | 'batterieTom'
+  | 'batterieCrash';
+
+export interface MoroccanStudioConfig {
+  enabled: boolean;
+  genre: string;
+  maqam: MaqamId;
+  microtonalEnabled: boolean;
+  melodicInstrument: 'oud' | 'guembri' | 'loutar' | 'ney' | 'violin' | 'flute' | 'trumpet';
+  rhythmId: string;
+  rhythmIntensity: number; // 0..1
+  percSteps: Record<MoroccanPercVoice, boolean[]>;
+  melodyPattern: { step: number; scaleDegree: number; duration: number }[];
+}

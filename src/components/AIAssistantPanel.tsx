@@ -54,7 +54,7 @@ export const AIAssistantPanel: React.FC<AIAssistantPanelProps> = ({
   };
 
   return (
-    <aside className="w-80 shrink-0 bg-[#11141c] border-l border-[#23293a] flex flex-col h-full">
+    <aside className="fixed inset-0 z-40 md:static md:w-80 shrink-0 bg-[#11141c] border-l border-[#23293a] flex flex-col h-full">
       <div className="h-11 px-3 border-b border-[#23293a] flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-violet-400" />

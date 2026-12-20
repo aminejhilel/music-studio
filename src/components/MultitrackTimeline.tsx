@@ -102,8 +102,8 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
       onMouseLeave={() => setDragState(null)}
     >
       {/* Timeline Toolbar */}
-      <div className="h-10 px-3 bg-[#11141c] border-b border-[#23293a] flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-1.5">
+      <div className="min-h-10 px-2.5 sm:px-3 py-1.5 bg-[#11141c] border-b border-[#23293a] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => onAddTrack('vocal')}
             className="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 text-xs font-semibold flex items-center gap-1"
@@ -195,7 +195,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
       {/* Main Split: Track Headers (left) + Scrollable Timeline Grid (right) */}
       <div className="flex-1 flex overflow-hidden">
         {/* Track Headers */}
-        <div className="w-64 shrink-0 bg-[#11141c] border-r border-[#23293a] overflow-y-auto">
+        <div className="w-36 sm:w-52 md:w-64 shrink-0 bg-[#11141c] border-r border-[#23293a] overflow-y-auto">
           <div className="h-7 border-b border-[#23293a] px-3 flex items-center text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
             Tracks ({project.tracks.length})
           </div>
@@ -304,7 +304,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1 w-24">
+                  <div className="hidden sm:flex items-center gap-1 w-20 md:w-24">
                     <input
                       type="range"
                       min={0}

@@ -1,8 +1,10 @@
 import { Mp3Encoder } from 'lamejs';
-import { MidiNote, StudioProject } from '../types/studio';
+import { MidiNote, MoroccanPercVoice, StudioProject } from '../types/studio';
 import { buildEffectNode } from './effectsFactory';
 import { triggerDrumVoice } from './drumSynth';
 import { triggerSynthNote } from './polySynth';
+import { triggerMoroccanMelodicInstrument, triggerMoroccanPercussion } from './moroccanInstruments';
+import { maqamDegreeToHz } from '../utils/moroccanMusic';
 
 export interface ExportOptions {
   format: 'wav' | 'mp3' | 'ogg';
@@ -219,6 +221,40 @@ export async function renderProjectOffline(
       src.connect(clipGain);
       clipGain.connect(trackIn);
       src.start(clip.startTime, clip.offset, clip.duration);
+    }
+  }
+
+  // Render Moroccan Studio percussion & melodic Maqam arrangement if enabled
+  if (project.moroccan?.enabled) {
+    const m = project.moroccan;
+    const moroccanGain = offline.createGain();
+    moroccanGain.gain.value = 0.85;
+    moroccanGain.connect(masterSum);
+    const totalSteps = Math.floor(maxDuration / stepDur);
+    const percVoices = Object.keys(m.percSteps) as MoroccanPercVoice[];
+
+    for (let s = 0; s < totalSteps; s++) {
+      const mStep = s % 16;
+      const t = s * stepDur;
+      for (const pv of percVoices) {
+        if (m.percSteps[pv][mStep]) {
+          triggerMoroccanPercussion(offline, moroccanGain, pv, t, 0.85 * m.rhythmIntensity);
+        }
+      }
+      for (const mn of m.melodyPattern) {
+        if (mn.step === mStep) {
+          const hz = maqamDegreeToHz(mn.scaleDegree, project.key, m.maqam, m.microtonalEnabled, 3);
+          triggerMoroccanMelodicInstrument(
+            offline,
+            moroccanGain,
+            m.melodicInstrument,
+            hz,
+            t,
+            mn.duration * stepDur,
+            0.8
+          );
+        }
+      }
     }
   }
 

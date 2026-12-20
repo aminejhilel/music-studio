@@ -30,6 +30,12 @@ import { TransportBar } from './components/TransportBar';
 import { MultitrackTimeline } from './components/MultitrackTimeline';
 import { AutoTuneStudio } from './components/AutoTuneStudio';
 import { QuranRecitationBooth } from './components/QuranRecitationBooth';
+import { MoroccanStudioView } from './components/MoroccanStudioView';
+import {
+  MAQAMAT,
+  MOROCCAN_RHYTHMS,
+  createDefaultMoroccanConfig,
+} from './utils/moroccanMusic';
 import { BeatMakerView } from './components/BeatMakerView';
 import { InstrumentsView } from './components/InstrumentsView';
 import { MixingConsole } from './components/MixingConsole';
@@ -202,14 +208,25 @@ export function App() {
       setMicActive(false);
       showToast('Microphone stopped.');
     } else {
+      if (activeView === 'recitation') {
+        studioEngine.stopPlayback();
+        setIsPlaying(false);
+      }
       try {
-        await studioEngine.startMicrophone(
-          micSettings,
-          armedTrack?.autoTune || DEFAULT_AUTOTUNE,
-          armedTrack
-        );
+        const atConfig =
+          activeView === 'recitation'
+            ? { ...(armedTrack?.autoTune || DEFAULT_AUTOTUNE), enabled: false }
+            : armedTrack?.autoTune || DEFAULT_AUTOTUNE;
+        if (activeView === 'recitation' && armedTrack?.autoTune.enabled) {
+          updateTrack(armedTrack.id, { autoTune: atConfig });
+        }
+        await studioEngine.startMicrophone(micSettings, atConfig, armedTrack);
         setMicActive(true);
-        showToast('Microphone & Real-Time Auto-Tune active.');
+        showToast(
+          activeView === 'recitation'
+            ? 'Quran Echo Mic active (music stopped).'
+            : 'Microphone & Real-Time Auto-Tune active.'
+        );
       } catch {
         setMicActive(false);
       }
@@ -221,6 +238,10 @@ export function App() {
       studioEngine.stopPlayback();
       setIsPlaying(false);
     } else {
+      if (activeView === 'recitation') {
+        showToast('Music playback is paused in Quran Mic mode. Use Play on a recorded recitation below.');
+        return;
+      }
       await hydrateBuffersForProject(project);
       await studioEngine.playProject(
         project,
@@ -243,19 +264,23 @@ export function App() {
 
   const handleRecordToggle = async () => {
     if (!isRecording) {
+      if (activeView === 'recitation') {
+        studioEngine.stopPlayback();
+        setIsPlaying(false);
+      }
       if (!micActive) {
         try {
-          await studioEngine.startMicrophone(
-            micSettings,
-            armedTrack?.autoTune || DEFAULT_AUTOTUNE,
-            armedTrack
-          );
+          const atConfig =
+            activeView === 'recitation'
+              ? { ...(armedTrack?.autoTune || DEFAULT_AUTOTUNE), enabled: false }
+              : armedTrack?.autoTune || DEFAULT_AUTOTUNE;
+          await studioEngine.startMicrophone(micSettings, atConfig, armedTrack);
           setMicActive(true);
         } catch {
           return;
         }
       }
-      if (!isPlaying) {
+      if (activeView !== 'recitation' && !isPlaying) {
         await hydrateBuffersForProject(project);
         await studioEngine.playProject(
           project,
@@ -393,11 +418,17 @@ export function App() {
   });
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#090b10] text-slate-100 overflow-hidden">
+    <div className="h-[100dvh] w-screen flex flex-col bg-[#090b10] text-slate-100 overflow-hidden">
       <TransportBar
         project={project}
         activeView={activeView}
-        onSelectView={setActiveView}
+        onSelectView={(v) => {
+          if (v === 'recitation' && isPlaying) {
+            studioEngine.stopPlayback();
+            setIsPlaying(false);
+          }
+          setActiveView(v);
+        }}
         isPlaying={isPlaying}
         isRecording={isRecording}
         isRecordingPaused={isRecordingPaused}
@@ -572,6 +603,52 @@ export function App() {
                 updateTrack(armedTrack.id, { autoTune: nextAt });
                 studioEngine.updateLiveAutoTune(nextAt);
               }}
+            />
+          )}
+
+          {activeView === 'moroccan' && (
+            <MoroccanStudioView
+              project={project}
+              config={project.moroccan || createDefaultMoroccanConfig()}
+              isPlaying={isPlaying}
+              playheadSec={playheadSec}
+              onUpdateConfig={(patch) =>
+                updateProject({
+                  moroccan: {
+                    ...(project.moroccan || createDefaultMoroccanConfig()),
+                    ...patch,
+                  },
+                })
+              }
+              onApplyMoroccanPreset={(preset, beatGenreOverride) => {
+                const rhythm = MOROCCAN_RHYTHMS[preset.rhythmId] || MOROCCAN_RHYTHMS.chaabi;
+                const maqam = MAQAMAT[preset.maqam];
+                const chosenBeat = beatGenreOverride || preset.beatGenre;
+                updateProject({
+                  bpm: preset.bpm,
+                  key: preset.key,
+                  scale: maqam.closestScale,
+                  beatPattern: chosenBeat
+                    ? structuredClone(BEAT_PRESETS[chosenBeat])
+                    : project.beatPattern,
+                  moroccan: {
+                    enabled: true,
+                    genre: preset.genre,
+                    maqam: preset.maqam,
+                    microtonalEnabled: preset.microtonal,
+                    melodicInstrument: preset.instrument,
+                    rhythmId: preset.rhythmId,
+                    rhythmIntensity: 0.9,
+                    percSteps: structuredClone(rhythm.steps),
+                    melodyPattern: structuredClone(preset.melodyPattern),
+                  },
+                });
+                showToast(`Loaded "${preset.name}" (${preset.bpm} BPM, ${maqam.name}).`);
+              }}
+              onUpdateBpm={(bpm) => updateProject({ bpm })}
+              onUpdateSwing={(swing) =>
+                updateProject({ beatPattern: { ...project.beatPattern, swing } })
+              }
             />
           )}
 
