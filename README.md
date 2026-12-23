@@ -2,7 +2,7 @@
 
 A local-first, browser-based Digital Audio Workstation (DAW) built with **React**, **TypeScript**, **Tailwind CSS**, and **Web Audio API / AudioWorklet**. Designed for real-time vocal recording, live pitch correction (Auto-Tune), Quran & vocal echo recitation, beat making, MIDI synthesis, mixing, mastering, and offline audio export.
 
----
+------
 
 ## Key Features
 
