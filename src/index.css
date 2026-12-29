@@ -38,6 +38,12 @@ body,
   -webkit-tap-highlight-color: transparent;
 }
 
+button,
+select,
+input {
+  touch-action: manipulation;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

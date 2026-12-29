@@ -128,22 +128,22 @@ export const TransportBar: React.FC<TransportBarProps> = ({
   return (
     <header className="bg-[#0e1118] border-b border-[#23293a] select-none shrink-0">
       {/* Top Row: Brand, Transport, Tempo/Key, Spectrum, Actions */}
-      <div className="min-h-14 px-2.5 sm:px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="min-h-14 px-2 sm:px-3 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         {/* Brand & Project */}
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-violet-500 to-rose-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-violet-500 to-rose-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
             <Activity className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold tracking-wider text-cyan-400">JHILEL STUDIO</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">
+              <span className="text-[11px] sm:text-xs font-bold tracking-wider text-cyan-400">JHILEL STUDIO</span>
+              <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">
                 PRO
               </span>
             </div>
             <button
               onClick={onOpenProjectModal}
-              className="text-xs text-slate-300 hover:text-white truncate max-w-[170px] block text-left"
+              className="text-[11px] sm:text-xs text-slate-300 hover:text-white truncate max-w-[140px] sm:max-w-[170px] block text-left"
               title="Manage Projects"
             >
               {project.name} ▾
@@ -152,7 +152,7 @@ export const TransportBar: React.FC<TransportBarProps> = ({
         </div>
 
         {/* Transport Controls */}
-        <div className="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-center sm:justify-start gap-1.5 bg-[#151a26] border border-[#262d40] rounded-lg px-2 py-1">
+        <div className="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-between sm:justify-center gap-1 sm:gap-1.5 bg-[#151a26] border border-[#262d40] rounded-lg px-2 py-1">
           <button
             onClick={onStop}
             className="p-1.5 rounded hover:bg-[#22293a] text-slate-300 hover:text-white transition"
@@ -192,14 +192,14 @@ export const TransportBar: React.FC<TransportBarProps> = ({
             </button>
           )}
 
-          <div className="h-5 w-px bg-[#262d40] mx-1" />
+          <div className="hidden sm:block h-5 w-px bg-[#262d40] mx-1" />
 
           {/* Timecode */}
-          <div className="font-mono-tech text-sm font-semibold text-cyan-300 px-2 min-w-[84px] text-center">
+          <div className="font-mono-tech text-xs sm:text-sm font-semibold text-cyan-300 px-1.5 sm:px-2 min-w-[74px] sm:min-w-[84px] text-center">
             {formatTimecode(playheadSec)}
           </div>
 
-          <div className="h-5 w-px bg-[#262d40] mx-1" />
+          <div className="hidden sm:block h-5 w-px bg-[#262d40] mx-1" />
 
           {/* BPM */}
           <div className="flex items-center gap-1 px-1">
@@ -312,9 +312,10 @@ export const TransportBar: React.FC<TransportBarProps> = ({
           <button
             onClick={onOpenExportModal}
             className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition"
+            title="Export Song"
           >
             <Download className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline sm:inline">Export</span>
+            <span className="hidden sm:inline">Export</span>
           </button>
         </div>
       </div>

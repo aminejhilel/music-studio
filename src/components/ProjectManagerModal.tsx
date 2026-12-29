@@ -27,8 +27,8 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
   const [renameVal, setRenameVal] = useState(currentProject.name);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-[#11141c] border border-[#2a3247] rounded-2xl p-5 space-y-4 shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#11141c] border border-[#2a3247] rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FolderOpen className="w-5 h-5 text-cyan-400" />
@@ -40,7 +40,7 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
         </div>
 
         {/* Rename current project */}
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             value={renameVal}
@@ -49,14 +49,14 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
           />
           <button
             onClick={() => onRenameProject(renameVal.trim() || currentProject.name)}
-            className="px-3 py-1.5 rounded-lg bg-[#1a2030] border border-[#2b3347] text-xs text-cyan-300 font-semibold"
+            className="px-3 py-1.5 rounded-lg bg-[#1a2030] border border-[#2b3347] text-xs text-cyan-300 font-semibold shrink-0"
           >
             Rename Current
           </button>
         </div>
 
         {/* Create new project */}
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             placeholder="New project name..."
@@ -70,7 +70,7 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
               setNewName('');
               onClose();
             }}
-            className="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1 shrink-0"
           >
             <Plus className="w-3.5 h-3.5" /> New Project
           </button>

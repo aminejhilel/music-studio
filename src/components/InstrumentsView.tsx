@@ -84,9 +84,9 @@ export const InstrumentsView: React.FC<InstrumentsViewProps> = ({
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 flex flex-col gap-4">
+    <div className="h-full overflow-y-auto p-3 sm:p-4 flex flex-col gap-3 sm:gap-4">
       {/* Top: Synth Patch & Sound Design */}
-      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -181,13 +181,13 @@ export const InstrumentsView: React.FC<InstrumentsViewProps> = ({
       </div>
 
       {/* Piano Roll & Virtual Keyboard */}
-      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-4 flex-1 flex flex-col gap-3 min-h-[380px]">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs text-slate-300">
-            <Piano className="w-4 h-4 text-cyan-400" />
+      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-3 sm:p-4 flex-1 flex flex-col gap-3 min-h-[340px] sm:min-h-[380px]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-300">
+            <Piano className="w-4 h-4 text-cyan-400 shrink-0" />
             <span className="font-bold text-white">MIDI Piano Roll</span>
             <span className="text-slate-400">
-              (Highlighted rows = {projectKey} {projectScale} scale)
+              ({projectKey} {projectScale})
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -216,7 +216,7 @@ export const InstrumentsView: React.FC<InstrumentsViewProps> = ({
                 <div key={pitch} className="flex items-center h-5 border-b border-[#151926]">
                   {/* Virtual Piano Key */}
                   <button
-                    onClick={() => studioEngine.previewSynthNote(pitch, 0.35, synthConfig)}
+                    onPointerDown={() => studioEngine.previewSynthNote(pitch, 0.35, synthConfig)}
                     className={`w-16 shrink-0 h-full px-2 text-left text-[10px] font-mono-tech border-r border-[#262d40] flex items-center justify-between ${
                       isSharp ? 'bg-[#0f131d] text-slate-400' : 'bg-[#1a2030] text-slate-200'
                     } hover:bg-cyan-500/30`}

@@ -34,7 +34,7 @@ export const MixingConsole: React.FC<MixingConsoleProps> = ({
   }, [project.tracks]);
 
   return (
-    <div className="h-full overflow-x-auto p-4 flex gap-3 bg-[#090b10]">
+    <div className="h-full overflow-auto p-3 sm:p-4 flex items-start sm:items-stretch gap-3 bg-[#090b10]">
       {project.tracks.map((track) => {
         const m = meters[track.id] || { rms: 0, peak: 0, clipped: false };
         const meterPct = Math.min(100, Math.round(m.peak * 100));
@@ -44,7 +44,7 @@ export const MixingConsole: React.FC<MixingConsoleProps> = ({
           <div
             key={track.id}
             onClick={() => onSelectTrack(track.id)}
-            className={`w-36 shrink-0 rounded-xl border p-3 flex flex-col justify-between bg-[#11141c] cursor-pointer ${
+            className={`w-36 shrink-0 min-h-[440px] rounded-xl border p-3 flex flex-col justify-between bg-[#11141c] cursor-pointer ${
               selected ? 'border-cyan-500/60' : 'border-[#23293a]'
             }`}
           >

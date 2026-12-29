@@ -203,8 +203,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, buffers, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-[#11141c] border border-[#2a3247] rounded-2xl p-5 space-y-4 shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#11141c] border border-[#2a3247] rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-white">Export Finished Song</h3>
           <button onClick={onClose} className="text-slate-400 hover:text-white">
@@ -212,7 +212,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, buffers, onCl
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs text-slate-400 block mb-1">Format</label>
             <select

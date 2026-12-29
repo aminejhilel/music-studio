@@ -58,7 +58,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const timelineWidth = Math.max(1400, 60 * pxPerSec);
 
-  const handleTimelineMouseMove = (e: React.MouseEvent) => {
+  const handleTimelinePointerMove = (e: React.PointerEvent) => {
     if (!dragState) return;
     const dx = e.clientX - dragState.startX;
     const dt = dx / pxPerSec;
@@ -97,9 +97,9 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
   return (
     <div
       className="h-full flex flex-col bg-[#0b0d12] select-none"
-      onMouseMove={handleTimelineMouseMove}
-      onMouseUp={() => setDragState(null)}
-      onMouseLeave={() => setDragState(null)}
+      onPointerMove={handleTimelinePointerMove}
+      onPointerUp={() => setDragState(null)}
+      onPointerCancel={() => setDragState(null)}
     >
       {/* Timeline Toolbar */}
       <div className="min-h-10 px-2.5 sm:px-3 py-1.5 bg-[#11141c] border-b border-[#23293a] flex flex-wrap items-center justify-between gap-2 shrink-0">
@@ -120,7 +120,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
             onClick={() => fileInputRef.current?.click()}
             className="px-2.5 py-1 rounded bg-[#1a2030] text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/15 text-xs font-medium flex items-center gap-1"
           >
-            <Upload className="w-3.5 h-3.5" /> Import Audio (WAV/MP3/OGG/FLAC)
+            <Upload className="w-3.5 h-3.5" /> Import Audio<span className="hidden sm:inline"> (WAV/MP3/OGG/FLAC)</span>
           </button>
           <input
             ref={fileInputRef}
@@ -192,13 +192,14 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
         </div>
       </div>
 
-      {/* Main Split: Track Headers (left) + Scrollable Timeline Grid (right) */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Track Headers */}
-        <div className="w-36 sm:w-52 md:w-64 shrink-0 bg-[#11141c] border-r border-[#23293a] overflow-y-auto">
-          <div className="h-7 border-b border-[#23293a] px-3 flex items-center text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-            Tracks ({project.tracks.length})
-          </div>
+      {/* Main Split: Track Headers (sticky left) + Timeline Grid (right) in shared scroll container */}
+      <div className="flex-1 overflow-auto relative bg-[#090b10]">
+        <div className="flex min-h-full w-max min-w-full">
+          {/* Track Headers */}
+          <div className="w-32 sm:w-52 md:w-64 shrink-0 bg-[#11141c] border-r border-[#23293a] sticky left-0 z-20">
+            <div className="h-7 border-b border-[#23293a] px-2.5 sm:px-3 flex items-center text-[10px] font-semibold text-slate-500 uppercase tracking-wider bg-[#11141c] sticky top-0 z-30">
+              Tracks ({project.tracks.length})
+            </div>
           {project.tracks.map((track) => {
             const isSelected = track.id === selectedTrackId;
             return (
@@ -323,8 +324,8 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
           })}
         </div>
 
-        {/* Scrollable Arrangement Canvas */}
-        <div className="flex-1 overflow-auto relative bg-[#090b10]">
+        {/* Arrangement Canvas */}
+        <div className="flex-1 relative bg-[#090b10]">
           <div style={{ width: timelineWidth }} className="relative min-h-full">
             {/* Bar Ruler */}
             <div
@@ -333,7 +334,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
                 const x = e.clientX - rect.left;
                 onSeek(Math.max(0, x / pxPerSec));
               }}
-              className="h-7 bg-[#11141c] border-b border-[#23293a] relative cursor-pointer sticky top-0 z-20"
+              className="h-7 bg-[#11141c] border-b border-[#23293a] relative cursor-pointer sticky top-0 z-10"
             >
               {Array.from({ length: totalBars }).map((_, i) => (
                 <div
@@ -393,13 +394,13 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
                         width,
                         borderColor: isClipSelected ? '#22d3ee' : clip.color,
                       }}
-                      onMouseDown={(e) => {
+                      onPointerDown={(e) => {
                         e.stopPropagation();
                         onSelectTrack(track.id);
                         onSelectClip(clip.id);
                         setDragState({ mode: 'move', trackId: track.id, clip, startX: e.clientX });
                       }}
-                      className={`absolute top-1.5 bottom-1.5 rounded-md border bg-[#161c2b]/90 overflow-hidden cursor-grab active:cursor-grabbing group ${
+                      className={`absolute top-1.5 bottom-1.5 rounded-md border bg-[#161c2b]/90 overflow-hidden cursor-grab active:cursor-grabbing group touch-none ${
                         isClipSelected ? 'ring-2 ring-cyan-400/40' : ''
                       }`}
                     >
@@ -430,7 +431,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
 
                       {/* Trim Left Handle */}
                       <div
-                        onMouseDown={(e) => {
+                        onPointerDown={(e) => {
                           e.stopPropagation();
                           setDragState({
                             mode: 'trimLeft',
@@ -439,11 +440,11 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
                             startX: e.clientX,
                           });
                         }}
-                        className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-cyan-400/40"
+                        className="absolute left-0 top-0 bottom-0 w-3 sm:w-2 cursor-ew-resize hover:bg-cyan-400/40 touch-none"
                       />
                       {/* Trim Right Handle */}
                       <div
-                        onMouseDown={(e) => {
+                        onPointerDown={(e) => {
                           e.stopPropagation();
                           setDragState({
                             mode: 'trimRight',
@@ -452,7 +453,7 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
                             startX: e.clientX,
                           });
                         }}
-                        className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-cyan-400/40"
+                        className="absolute right-0 top-0 bottom-0 w-3 sm:w-2 cursor-ew-resize hover:bg-cyan-400/40 touch-none"
                       />
                     </div>
                   );
@@ -463,11 +464,12 @@ export const MultitrackTimeline: React.FC<MultitrackTimelineProps> = ({
             {/* Playhead */}
             <div
               style={{ left: playheadSec * pxPerSec }}
-              className="absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee] pointer-events-none z-30"
+              className="absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee] pointer-events-none z-10"
             >
               <div className="w-2.5 h-2.5 bg-cyan-400 -ml-1 rotate-45 -mt-0.5" />
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

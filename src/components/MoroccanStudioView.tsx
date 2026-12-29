@@ -337,7 +337,7 @@ export const MoroccanStudioView: React.FC<MoroccanStudioViewProps> = ({
 
           {/* Interactive Microtonal Maqam Keyboard */}
           <div className="bg-[#11141c] border border-[#23293a] rounded-2xl p-4 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="text-xs font-bold text-white">
                 Playable {currentMaqam.name} Keyboard ({project.key} Root — {config.melodicInstrument.toUpperCase()})
               </span>
@@ -359,7 +359,7 @@ export const MoroccanStudioView: React.FC<MoroccanStudioViewProps> = ({
                 return (
                   <button
                     key={deg}
-                    onMouseDown={() =>
+                    onPointerDown={() =>
                       studioEngine.previewMoroccanNote(config.melodicInstrument, hz, 0.55)
                     }
                     className={`h-24 rounded-xl border flex flex-col items-center justify-end p-2 transition active:scale-95 ${

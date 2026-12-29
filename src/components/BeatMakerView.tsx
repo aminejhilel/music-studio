@@ -70,9 +70,9 @@ export const BeatMakerView: React.FC<BeatMakerViewProps> = ({
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 flex flex-col gap-4">
+    <div className="h-full overflow-y-auto p-3 sm:p-4 flex flex-col gap-3 sm:gap-4">
       {/* Header Controls */}
-      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#11141c] border border-[#23293a] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-white">Beat Maker & 808 Step Sequencer</h2>
           <p className="text-xs text-slate-400">
@@ -98,7 +98,7 @@ export const BeatMakerView: React.FC<BeatMakerViewProps> = ({
         </div>
 
         {/* Swing, BPM, Duplicate, Clear */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-400">Swing</span>
             <input
